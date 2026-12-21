@@ -170,9 +170,7 @@ if [[ -x "$JD_HOME/bin/jetdev" || -x "$JD_HOME/bin/jd" ]]; then
 	[[ -f "$JD_HOME/completions/jd.zsh" ]] && source "$JD_HOME/completions/jd.zsh"
 fi
 # >>> jetdev lumen >>>
-export PLANNER_KEY="sk-E6yJ2nvcl8r2knTVakKC7w"
-export EXECUTOR_KEY="sk-WPa7K3Qy_4K6xA0lEa2SKA"
-export PLAYGROUND_KEY="sk-_sMG6mzai8hDNTFn0UycRQ"
+export GENERAL_KEY="sk-YJbbyx7s0BOsXCWT7Kd45g"
 # <<< jetdev lumen <<<
 
 # dotnetup: begin

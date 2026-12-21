@@ -21,12 +21,12 @@
         }
       }
     },
-    "jet-planner": {
+    "jet-general": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Lumen (Planner)",
+      "name": "Lumen (General)",
       "options": {
         "baseURL": "https://lumengateway.production.jet-internal.com",
-        "apiKey": "{file:./lumen-keys/PLANNER_KEY}",
+        "apiKey": "{file:./lumen-keys/GENERAL_KEY}",
         "isWorkContextRequired": false
       },
       "models": {
@@ -44,6 +44,24 @@
           },
           "tool_call": true,
           "attachment": false
+        },
+        "auto": {
+          "name": "auto",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "tool_call": true,
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "claude-haiku-5-5": {
           "name": "claude-haiku-5-5",
@@ -123,9 +141,9 @@
         "deepseek-flash-default": {
           "name": "deepseek-flash-default",
           "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.003
           },
           "limit": {
             "context": 1048576,
@@ -256,6 +274,40 @@
             ]
           }
         },
+        "default-executor": {
+          "name": "default-executor",
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.003
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 384000
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "max": {
+              "reasoningEffort": "max"
+            }
+          },
+          "tool_call": true,
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
         "default-planner": {
           "name": "default-planner",
           "cost": {
@@ -273,6 +325,40 @@
             },
             "medium": {
               "reasoningEffort": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "max": {
+              "reasoningEffort": "max"
+            }
+          },
+          "tool_call": true,
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "default-playground": {
+          "name": "default-playground",
+          "cost": {
+            "input": 0.15,
+            "output": 0.5,
+            "cache_read": 0.03
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
             },
             "high": {
               "reasoningEffort": "high"
@@ -638,805 +724,6 @@
           }
         }
       }
-    },
-    "jet-executor": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Lumen (Executor)",
-      "options": {
-        "baseURL": "https://lumengateway.production.jet-internal.com",
-        "apiKey": "{file:./lumen-keys/EXECUTOR_KEY}",
-        "isWorkContextRequired": false
-      },
-      "models": {
-        "amazon.ergo-1.0": {
-          "name": "amazon.ergo-1.0",
-          "cost": {
-            "input": 1,
-            "output": 3,
-            "cache_read": 0.03,
-            "cache_write": 1.25
-          },
-          "limit": {
-            "context": 868928,
-            "output": 131072
-          },
-          "tool_call": true,
-          "attachment": false
-        },
-        "claude-haiku-5-5": {
-          "name": "claude-haiku-5-5",
-          "cost": {
-            "input": 0.1,
-            "output": 0.5,
-            "cache_read": 0.01,
-            "cache_write": 0.125
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 128000
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "claude-sonnet-5-5": {
-          "name": "claude-sonnet-5-5",
-          "cost": {
-            "input": 2,
-            "output": 10,
-            "cache_read": 0.1,
-            "cache_write": 2.5
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 128000
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-flash-default": {
-          "name": "deepseek-flash-default",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-v4p1-flash": {
-          "name": "deepseek-v4p1-flash",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-v4p1-flash-1017": {
-          "name": "deepseek-v4p1-flash-1017",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-v4p1-flash-1214": {
-          "name": "deepseek-v4p1-flash-1214",
-          "cost": {
-            "input": 0.15,
-            "output": 0.6,
-            "cache_read": 0.003
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "default-executor": {
-          "name": "default-executor",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "glm-5p3": {
-          "name": "glm-5p3",
-          "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cache_read": 0.26
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 262144
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": false
-        },
-        "glm-5p3-flash": {
-          "name": "glm-5p3-flash",
-          "cost": {
-            "input": 0.15,
-            "output": 0.5,
-            "cache_read": 0.03
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 131072
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "gpt-6.1-terra": {
-          "name": "gpt-6.1-terra",
-          "cost": {
-            "input": 1,
-            "output": 5,
-            "cache_read": 0.05,
-            "cache_write": 1.25
-          },
-          "limit": {
-            "context": 922000,
-            "output": 128000
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "gpt-6-luna": {
-          "name": "gpt-6-luna",
-          "cost": {
-            "input": 0.1,
-            "output": 0.5,
-            "cache_read": 0.01,
-            "cache_write": 0.125
-          },
-          "limit": {
-            "context": 922000,
-            "output": 128000
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "hy4-flash": {
-          "name": "hy4-flash",
-          "cost": {
-            "input": 0.07,
-            "output": 0.281,
-            "cache_read": 0.003
-          },
-          "limit": {
-            "context": 524288,
-            "output": 65536
-          },
-          "variants": {
-            "none": {
-              "reasoningEffort": "none"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "minimax-m3": {
-          "name": "minimax-m3",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.06
-          },
-          "limit": {
-            "context": 512000,
-            "output": 512000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "medium": {
-              "reasoningEffort": "medium"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "qwen3p8-max": {
-          "name": "qwen3p8-max",
-          "cost": {
-            "input": 2,
-            "output": 6,
-            "cache_read": 0.25
-          },
-          "limit": {
-            "context": 262144,
-            "output": 131072
-          },
-          "variants": {
-            "none": {
-              "reasoningEffort": "none"
-            },
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "medium": {
-              "reasoningEffort": "medium"
-            },
-            "xhigh": {
-              "reasoningEffort": "xhigh"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        }
-      }
-    },
-    "jet-playground": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Lumen (Playground)",
-      "options": {
-        "baseURL": "https://lumengateway.production.jet-internal.com",
-        "apiKey": "{file:./lumen-keys/PLAYGROUND_KEY}",
-        "isWorkContextRequired": false
-      },
-      "models": {
-        "amazon.ergo-1.0": {
-          "name": "amazon.ergo-1.0",
-          "cost": {
-            "input": 1,
-            "output": 3,
-            "cache_read": 0.03,
-            "cache_write": 1.25
-          },
-          "limit": {
-            "context": 868928,
-            "output": 131072
-          },
-          "tool_call": true,
-          "attachment": false
-        },
-        "claude-haiku-5-5": {
-          "name": "claude-haiku-5-5",
-          "cost": {
-            "input": 0.1,
-            "output": 0.5,
-            "cache_read": 0.01,
-            "cache_write": 0.125
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 128000
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image",
-              "pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-flash-default": {
-          "name": "deepseek-flash-default",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-v4p1-flash": {
-          "name": "deepseek-v4p1-flash",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-v4p1-flash-1017": {
-          "name": "deepseek-v4p1-flash-1017",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "deepseek-v4p1-flash-1214": {
-          "name": "deepseek-v4p1-flash-1214",
-          "cost": {
-            "input": 0.15,
-            "output": 0.6,
-            "cache_read": 0.003
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "default-playground": {
-          "name": "default-playground",
-          "cost": {
-            "input": 0.15,
-            "output": 0.5,
-            "cache_read": 0.03
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 131072
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "glm-5p3-flash": {
-          "name": "glm-5p3-flash",
-          "cost": {
-            "input": 0.15,
-            "output": 0.5,
-            "cache_read": 0.03
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 131072
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            },
-            "max": {
-              "reasoningEffort": "max"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "gpt-6-luna": {
-          "name": "gpt-6-luna",
-          "cost": {
-            "input": 0.1,
-            "output": 0.5,
-            "cache_read": 0.01,
-            "cache_write": 0.125
-          },
-          "limit": {
-            "context": 922000,
-            "output": 128000
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "hy4-flash": {
-          "name": "hy4-flash",
-          "cost": {
-            "input": 0.07,
-            "output": 0.281,
-            "cache_read": 0.003
-          },
-          "limit": {
-            "context": 524288,
-            "output": 65536
-          },
-          "variants": {
-            "none": {
-              "reasoningEffort": "none"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "minimax-m3": {
-          "name": "minimax-m3",
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.06
-          },
-          "limit": {
-            "context": 512000,
-            "output": 512000
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "medium": {
-              "reasoningEffort": "medium"
-            },
-            "high": {
-              "reasoningEffort": "high"
-            }
-          },
-          "tool_call": true,
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        }
-      }
     }
   },
   "mcp": {
@@ -1514,11 +801,11 @@
     "edit": "allow",
     "bash": "allow"
   },
-  "model": "jet-planner/glm-5p3",
-  "small_model": "jet-playground/glm-5p3-flash",
+  "model": "jet-general/glm-5p3-flash",
+  "small_model": "jet-general/glm-5p3-flash",
   "agents": {
     "plan": {
-      "model": "jet-planner/default-planner"
+      "model": "jet-general/glm-5p3-flash"
     }
   },
   "autoupdate": "notify",
@@ -1540,9 +827,7 @@
   },
   "plugin": [],
   "enabled_providers": [
-    "jet-planner",
-    "jet-executor",
-    "jet-playground"
+    "jet-general"
   ],
   "plugins": [
     "@jet-ai-platform/lumen-opencode2-plugin@0.1.14"
