@@ -760,7 +760,7 @@
     "atlassian": {
       "type": "remote",
       "url": "https://mcp.atlassian.com/v2/mcp",
-      "enabled": false
+      "enabled": true
     },
     "things3": {
       "type": "local",
@@ -830,6 +830,7 @@
     "jet-general"
   ],
   "plugins": [
-    "@jet-ai-platform/lumen-opencode2-plugin@0.1.14"
+    "/Users/rodrigo.soares/personal/projects/swarm/plugin",
+    "@jet-ai-platform/lumen-opencode2-plugin@0.1.16"
   ]
 }
